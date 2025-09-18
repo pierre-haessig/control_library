@@ -99,7 +99,6 @@ public:
 
 private:
     float32_t _integral;
-    float32_t _Ts;
     float32_t _Kp;
     float32_t _Ti;
     float32_t _Td;
