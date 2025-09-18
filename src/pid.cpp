@@ -22,16 +22,17 @@
  * @author Régis Ruelland <regis.ruelland@laas.fr>
  */
 
-#include <zephyr/logging/log.h>
+//#include <zephyr/logging/log.h>
+
 #include <errno.h>
 #include "pid.h"
 
-LOG_MODULE_DECLARE(ot_control);
+//LOG_MODULE_DECLARE(ot_control);
 
 int8_t Pid::init(PidParams p) {
 
     if (p.Ts <= 0.0) {
-        LOG_ERR("Ts should be > 0");
+        //LOG_ERR("Ts should be > 0");
         return -EINVAL;
     }
     _Ts = p.Ts;
@@ -39,16 +40,16 @@ int8_t Pid::init(PidParams p) {
 
     if (p.Kp == 0.0)
     {
-        LOG_ERR("Kp equal To 0");
+        //LOG_ERR("Kp equal To 0");
         return -EINVAL;
     }
     _Kp = p.Kp;
     _inverse_Kp = 1.0 / p.Kp;
 
     if ( p.Ti == 0.0 ) {
-        LOG_ERR("Ti can not be equal to 0.0\n");
+        //LOG_ERR("Ti can not be equal to 0.0\n");
         return -EINVAL;
-    } 
+    }
     _Ti = p.Ti;
     _inverse_Ti = 1.0 / p.Ti;
 
@@ -60,15 +61,15 @@ int8_t Pid::init(PidParams p) {
     else
         tau = _Td / p.N;
     if (tau < 0.0) {
-        LOG_ERR("Td/N should be > 0");
+        //LOG_ERR("Td/N should be > 0");
         return -EINVAL;
     }
     _N = p.N;
     _b1_filter = _Ts / (_Ts + tau );
-    _a1_filter = - tau / (_Ts + tau); 
+    _a1_filter = - tau / (_Ts + tau);
 
     if (p.lower_bound > p.upper_bound) {
-        LOG_ERR("lower bound > upper_bound");
+        //LOG_ERR("lower bound > upper_bound");
         return -EINVAL;
     }
     _lower_bound = p.lower_bound;
@@ -80,11 +81,11 @@ int8_t Pid::init(PidParams p) {
     _previous_f_deriv = 0.0;
     _output = 0.0;
 
-    LOG_DBG("_Ts = %f\n", (double)_Ts);
-    LOG_DBG("_Kp = %f\n", (double)_Kp);
-    LOG_DBG("_Td = %f\n", (double)_Td);
-    LOG_DBG("_Ti = %f\n", (double)_Ti);
-    LOG_DBG("_N = %f\n", (double)_N);
+    //LOG_DBG("_Ts = %f\n", (double)_Ts);
+    //LOG_DBG("_Kp = %f\n", (double)_Kp);
+    //LOG_DBG("_Td = %f\n", (double)_Td);
+    //LOG_DBG("_Ti = %f\n", (double)_Ti);
+    //LOG_DBG("_N = %f\n", (double)_N);
 
     return 0;
 }
@@ -99,9 +100,9 @@ void Pid::calculate(void) {
 
     deriv = _inverse_Ts * (error - _previous_error);
 
-    filtered_deriv = _b1_filter * deriv - _a1_filter * _previous_f_deriv; 
+    filtered_deriv = _b1_filter * deriv - _a1_filter * _previous_f_deriv;
 
-    tmp_output = _Kp * ( error + _inverse_Ti * _integral + _Td * filtered_deriv ) ; 
+    tmp_output = _Kp * ( error + _inverse_Ti * _integral + _Td * filtered_deriv ) ;
 
     _output = saturate(tmp_output);
     // re-compute integral to no have integral divergence during saturation
@@ -109,7 +110,7 @@ void Pid::calculate(void) {
         _integral = _Ti * (_inverse_Kp * _output - error - _Td * filtered_deriv);
 
     _previous_error = error;
-    
+
     _previous_f_deriv = filtered_deriv;
 }
 

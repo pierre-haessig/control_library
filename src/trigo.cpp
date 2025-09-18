@@ -29,23 +29,23 @@
  *
  * - sinus
  * - cosinus
- * 
+ *
  * and modulo 2.Π
  */
 
 #include "trigo.h"
-
+const float32_t PI = 3.141592653589793;
 const uint32_t MODULO_SIZE     = 32767;  // 2**15-1
 const float32_t INV_MODULO_RES = 32767.0 / (2.0 * PI);
 const float32_t MODULO_RES     = (2.0 * PI) / 32767.0;
 
 
 float32_t ot_sin(float32_t x) {
-        return arm_sin_f32(x);
+        return sin(x);
 };
 
 float32_t ot_cos(float32_t x) {
-        return arm_cos_f32(x);
+        return cos(x);
 };
 
 #ifdef CORDIC
@@ -53,7 +53,7 @@ float32_t ot_atan2(float32_t y, float32_t x) {
 
     // configuration for cordic
     LL_AHB1_GRP1_EnableClock(LL_AHB1_GRP1_PERIPH_CORDIC);
-    
+
     LL_CORDIC_Config(CORDIC,
                      LL_CORDIC_FUNCTION_PHASE, /* phase function */
                      LL_CORDIC_PRECISION_6CYCLES, /* max precision for q1.31 cosine */
@@ -61,7 +61,7 @@ float32_t ot_atan2(float32_t y, float32_t x) {
                      LL_CORDIC_NBWRITE_2, /* x first and y after */
                      LL_CORDIC_NBREAD_1, /* angle to read */
                      LL_CORDIC_INSIZE_32BITS, /* q1.31 format for input data */
-                     LL_CORDIC_OUTSIZE_32BITS); 
+                     LL_CORDIC_OUTSIZE_32BITS);
 
 
 

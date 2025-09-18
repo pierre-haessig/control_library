@@ -10,18 +10,37 @@ set(CMAKE_CXX_FLAGS "-std=c++2a -ggdb")
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 # Project description
-file(GLOB lib_sources ../src/*.cpp)
-file(GLOB lib_headers ../src/*.h)
-add_library(Control lib_sources)
+set(LIB_SRCS
+    ../src/control_factory.cpp
+    ../src/filters.cpp
+    ../src/fir.cpp
+    ../src/pid.cpp
+    ../src/pr.cpp
+    ../src/rst.cpp
+    ../src/transform.cpp
+    ../src/trigo.cpp
+)
+set(LIB_HEADERS
+    ../src/control_factory.h
+    ../src/controller.h
+    ../src/filters.h
+    ../src/fir.h
+    ../src/pid.h
+    ../src/pr.h
+    ../src/rst.h
+    ../src/transform.h
+    ../src/trigo.h
+)
+add_library(Control ${LIB_SRCS})
 target_include_directories(Control PRIVATE ../src)
 
 set(SRCS
     test_control.cpp
-    ../src/ScopeMimicry.cpp
+    ${LIB_SRCS}
     )
 
 set(HEADERS
-    ../src/ScopeMimicry.h
+    ${LIB_HEADERS}
     )
 # On indique que l'on veut un exécutable "test_control" compilé à partir des fichiers décrits par les variables SRCS et HEADERS
 add_executable(test_control ${SRCS} ${HEADERS})

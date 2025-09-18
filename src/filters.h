@@ -24,8 +24,8 @@
 
 #ifndef FILTERS_H_
 #define FILTERS_H_
-#include "arm_math_types.h"
-#include "trigo.h" 
+//#include "arm_math_types.h"
+#include "trigo.h"
 #include "fir.h"
 #include "pid.h"
 
@@ -53,7 +53,7 @@ public:
      *
      * @param Ts sample time [s]
      * @param f0 central frequency to stop [Hz]
-     * @param bandwidth  frequency band [Hz] around f0 where gain < -3dB 
+     * @param bandwidth  frequency band [Hz] around f0 where gain < -3dB
      */
     NotchFilter(float32_t Ts, float32_t f0, float32_t bandwidth);
 
@@ -62,7 +62,7 @@ public:
      *
      * @param Ts sample time [s]
      * @param f0 central frequency to stop in [Hz]
-     * @param bandwidth  frequency band [Hz] around f0 where gain < -3dB 
+     * @param bandwidth  frequency band [Hz] around f0 where gain < -3dB
      */
     int8_t init(float32_t Ts, float32_t f0, float32_t bandwidth);
     float32_t calculateWithReturn(float32_t signal);
@@ -80,7 +80,7 @@ private:
 /**
  * @class PllDatas
  * @brief datas returned by pll calculations
- * 
+ *
  * @param w pulsation estimated of the tracked signal [rad/s]
  *
  * @param angle of the tracked signal [rad]
@@ -99,7 +99,7 @@ public:
     virtual void reset(float32_t f0);
 protected:
     virtual float32_t _error(float32_t ref, float32_t mes) = 0;
-    virtual float32_t _filt_error(float32_t error) = 0;  
+    virtual float32_t _filt_error(float32_t error) = 0;
     virtual float32_t _vco(float32_t error) = 0;
     virtual void _init_pi(float32_t rise_time) = 0;
     int8_t _check_and_get_args(float32_t Ts, float32_t f0, float32_t rise_time);
@@ -114,7 +114,7 @@ protected:
 class PllSinus: public Pll {
 public:
     /**
-     * @brief a software phase lock loop on a sinusoidal signal 
+     * @brief a software phase lock loop on a sinusoidal signal
      *
      * @param Ts sample time in [s]
      * @param amplitude amplitude of the signal to track.
@@ -138,7 +138,7 @@ private:
 class PllAngle: public Pll {
 public:
     /**
-     * @brief a software phase lock loop on a sawtooth signal 
+     * @brief a software phase lock loop on a sawtooth signal
      *
      * @param Ts sample time in [s]
      * @param f0 mean frequency of the signal to track

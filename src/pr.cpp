@@ -23,19 +23,19 @@
  */
 
 #include <errno.h>
-#include <zephyr/logging/log.h>
+//#include <zephyr/logging/log.h>
 #include "trigo.h"
 #include "pr.h"
 
-LOG_MODULE_DECLARE(ot_control);
+//LOG_MODULE_DECLARE(ot_control);
 
 int8_t Pr::init(PrParams p) {
 
     _Ts = p.Ts;
     _Kp = p.Kp;
     if (p.Kr == 0.0) {
-        LOG_ERR("Kr = 0 is not possible");
-        return -EINVAL; 
+        //LOG_ERR("Kr = 0 is not possible");
+        return -EINVAL;
     }
     _Kr = p.Kr;
     _inverse_Kr = 1.0 / p.Kr;
@@ -55,12 +55,12 @@ int8_t Pr::init(PrParams p) {
     _A.init(2, a);
 
     if (p.upper_bound < p.lower_bound) {
-        LOG_ERR("bounds are not correct\n");
+        //LOG_ERR("bounds are not correct\n");
         return -EINVAL;
     }
     _lower_bound = p.lower_bound;
     _upper_bound = p.upper_bound;
-    
+
     _output = 0.0;
     _resonant = 0.0;
     return 0;
@@ -73,7 +73,7 @@ void Pr::calculate(void) {
     // saturation management ?
     _output = saturate(tmp_output);
     if (tmp_output != _output)
-        _resonant = _inverse_Kr * (_output - _Kp * error); 
+        _resonant = _inverse_Kr * (_output - _Kp * error);
 }
 
 void Pr::reset(void) {

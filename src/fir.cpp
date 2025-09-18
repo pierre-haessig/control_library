@@ -23,8 +23,8 @@
  */
 #include "fir.h"
 #include <errno.h>
-#include <zephyr/logging/log.h> 
-LOG_MODULE_REGISTER(ot_control, LOG_LEVEL_DBG);
+//#include <zephyr/logging/log.h>
+//LOG_MODULE_REGISTER(ot_control, LOG_LEVEL_DBG);
 //LOG_MODULE_DECLARE(ot_control, LOG_LEVEL_ERR);
 
 Fir::Fir() {
@@ -36,11 +36,11 @@ Fir::Fir(const uint8_t nc, const float *coefficients) {
 
 uint8_t Fir::init(uint8_t nc, const float *coefficients) {
     if (nc == 0) {
-        LOG_ERR("erreur nc = 0");
+        //LOG_ERR("erreur nc = 0");
         return -EINVAL;
     }
     if (coefficients == nullptr) {
-        LOG_ERR("coefficients = nullptr");
+        //LOG_ERR("coefficients = nullptr");
         return -EINVAL;
     }
 
@@ -50,7 +50,7 @@ uint8_t Fir::init(uint8_t nc, const float *coefficients) {
 
     for (uint8_t k=0; k < nc; k++) {
         this->coeffs[k] = coefficients[k];
-        LOG_DBG("coeffs[%d] = %f\n", k, (double) this->coeffs[k]);
+        //LOG_DBG("coeffs[%d] = %f\n", k, (double) this->coeffs[k]);
     }
     return 0;
 }

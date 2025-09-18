@@ -24,16 +24,19 @@
 
 /**
  * @file trigo.cpp
- * @brief some trigonometrics functions 
+ * @brief some trigonometrics functions
  */
 
-#include <arm_math.h>
-extern const uint32_t MODULO_SIZE;     
+//#include <arm_math.h>
+#include <math.h>
+#include <cstdint>
+typedef float float32_t;
+extern const uint32_t MODULO_SIZE;
 extern const float32_t INV_MODULO_RES;
-extern const float32_t MODULO_RES; 
+extern const float32_t MODULO_RES;
 
 // TODO: use CORDIC ?
-#ifdef CORDIC 
+#ifdef CORDIC
 #include "stm32g4xx_ll_cordic.h"
 #endif
 

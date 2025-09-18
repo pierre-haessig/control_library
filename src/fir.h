@@ -24,7 +24,9 @@
 
 #ifndef FIR_H_
 #define FIR_H_
-#include <arm_math.h>
+//#include <arm_math.h>
+#include <cstdint>
+typedef float float32_t;
 
 /**
  * @class Fir
@@ -43,7 +45,7 @@ public:
      *
      * @param nc  number of coefficients
      * @param coeffs pointer to array of coefficients
-     * @return 
+     * @return
      */
     uint8_t init(uint8_t nc, const float32_t *coeffs);
     float32_t update(float32_t new_data);

@@ -23,16 +23,16 @@
  */
 
 #include <errno.h>
-#include <zephyr/logging/log.h> 
+//#include <zephyr/logging/log.h>
 #include "rst.h"
 //TODO: make desctructor atleast for test maybe ?
-LOG_MODULE_DECLARE(ot_control);
+//LOG_MODULE_DECLARE(ot_control);
 
 
 int8_t RST::init(RstParams p) {
 
     if(p.lower_bound > p.upper_bound) {
-        LOG_ERR("lower_bound > upper_bound");
+        //LOG_ERR("lower_bound > upper_bound");
         return -EINVAL;
     }
 
@@ -40,25 +40,25 @@ int8_t RST::init(RstParams p) {
     this->_upper_bound = p.upper_bound;
 
     if (p.s[0] < 1e-6) { // TODO s0 can be negative ?
-        LOG_ERR("s0 too low");
+        //LOG_ERR("s0 too low");
         return -EINVAL;
     }
     _inv_s0 = 1.0 / p.s[0];
 
     if (p.nr == 0 || p.nt == 0 || p.ns <= 1) {
-        LOG_ERR("nr or nt == 0 or ns < 2");
+        //LOG_ERR("nr or nt == 0 or ns < 2");
         return -EINVAL;
     }
 
     if (p.r == nullptr || p.s == nullptr || p.t == nullptr) {
-        LOG_ERR("nullptr on r, s or t");
+        //LOG_ERR("nullptr on r, s or t");
         return -EINVAL;
     }
-    
+
     _R.init(p.nr, p.r);
-    _T.init(p.nt, p.t); 
+    _T.init(p.nt, p.t);
     _Sp.init(p.ns-1, &p.s[1]);  // remove first coeff
-    
+
     return 0;
 }
 

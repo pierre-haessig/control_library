@@ -25,10 +25,12 @@
 #ifndef PID_H_
 #define PID_H_
 #include "controller.h"
+#include <cstdint>
+typedef float float32_t;
 
 /**
  * @class PidParams
- * @brief all parameters of a standard pid 
+ * @brief all parameters of a standard pid
  *
  * @param Ts sample time
  *
@@ -59,9 +61,9 @@ struct PidParams {
 /**
  * @class Pid
  * @brief Pid in a standard form taking into account saturation
- * 
+ *
  *  out = Kp * (error + 1 / Ti * error / s + 1 / (1 + Td / N * s) * Td * s * error )
- * 
+ *
  *  It uses backward euler integration method.
  *
  *  @details
@@ -74,7 +76,7 @@ struct PidParams {
  *  mypid.setReference(yref);
  *  mypid.calculate();
  *  mypid.getOutput();
- *  
+ *
  */
 class Pid: public Controller <float32_t, float32_t, float32_t, PidParams> {
 
@@ -87,7 +89,7 @@ public:
      * @param params is a PidParams structure with all the parameters of the Pid.
      * @return 0 if ok else -EINVAL
      */
-    int8_t init(PidParams params) override; 
+    int8_t init(PidParams params) override;
 
     void calculate(void) override;
 
@@ -97,6 +99,7 @@ public:
 
 private:
     float32_t _integral;
+    float32_t _Ts;
     float32_t _Kp;
     float32_t _Ti;
     float32_t _Td;

@@ -25,10 +25,12 @@
  * @author Guillaume Arthaud.
  *
  */
-#include <arm_math.h>
+//#include <arm_math.h>
+#include <cstdint>
+typedef float float32_t;
 #ifndef CONTROLLER_H_
 #define CONTROLLER_H_
-#include <zephyr/logging/log.h>
+//#include <zephyr/logging/log.h>
 
 /**
  * @brief Controller interface for various inherited class like pid, rst, pr,...
@@ -36,8 +38,8 @@
  * @tparam refs_T type of the reference
  * @tparam meas_T type of the measure
  * @tparam outputs_T type of the output
- * @tparam params_T type of the parameter 
- * @param parameters structure including all parameters needs to make calculations. 
+ * @tparam params_T type of the parameter
+ * @param parameters structure including all parameters needs to make calculations.
  *
  * we assume that outputs_T has already an order relation implemented.
  *
@@ -49,14 +51,14 @@ class Controller
     /**
      * @brief initialize the controller.
      *
-     * @param parameters 
+     * @param parameters
      * @return 0 if ok -EINVAL else.
      */
     virtual int8_t init(params_T parameters) = 0; //ref + mesure
 
     /**
      * @brief reset internal states and the last command of the controller.
-     */ 
+     */
     virtual void reset(void) = 0;
 
     /**
@@ -65,7 +67,7 @@ class Controller
      *
      * The new command value can be captured using the `get_output` method.
      */
-    virtual void calculate(void) = 0; 
+    virtual void calculate(void) = 0;
     /**
      * @brief calculate a new command value according the argument values
      *
@@ -83,36 +85,36 @@ class Controller
     /**
      * @brief capture a new reference.
      *
-     * @param reference 
+     * @param reference
      */
     virtual void setReference(refs_T reference) {
         _reference = reference;
-    }; 
+    };
 
     /**
      * @brief capture a new measurement.
      *
-     * @param measure 
+     * @param measure
      */
     virtual void setMeasurement(meas_T measure) {
         _measure = measure;
-    }; 
+    };
 
     /**
      * @brief retrieve the last command value calculated.
      *
-     * @return 
+     * @return
      */
     virtual outputs_T getOutput() {
         return _output;
-    }; 
+    };
 
     /**
-     * @brief limit the argument `u` between `upper_bound` and `lower_bound` 
+     * @brief limit the argument `u` between `upper_bound` and `lower_bound`
      * it is called by the `calculate` method.
      *
      * @param u should be a command value.
-     * @return 
+     * @return
      */
     virtual outputs_T saturate(outputs_T u) {
         if ( u > _upper_bound) {
@@ -127,9 +129,9 @@ class Controller
     /**
      * @brief change lower an upper bounds of output saturation.
      *
-     * @param lower  
+     * @param lower
      * @param upper
-     * @return 
+     * @return
      */
     virtual void setBounds(float32_t lower, float32_t upper) {
         if (lower < upper) {
@@ -142,7 +144,7 @@ protected:
     float32_t _Ts; // sample time
     outputs_T _lower_bound;
     outputs_T _upper_bound;
-    // template 
+    // template
     refs_T _reference;
     outputs_T _output;
     meas_T _measure;

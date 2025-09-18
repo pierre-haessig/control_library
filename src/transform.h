@@ -27,7 +27,7 @@
 
 #ifndef TRANSFORM_H_
 #define TRANSFORM_H_
-#include <arm_math.h>
+//#include <arm_math.h>
 #include "trigo.h"
 
 const float32_t SQRT3_INVERSE  = 0.57735026F;
@@ -66,7 +66,7 @@ struct dqo_t {
     float32_t o;
 };
 
-/** 
+/**
  * @brief static class to group methods helping translation between reference frames
  *
  * mainly 3 reference frames:
@@ -82,7 +82,7 @@ public:
      */
     static dqo_t rotation_to_dqo(clarke_t Xabo, float32_t theta);
     /**
-     * @brief make a \f$\theta\f$ rotation which transform a dqo_t vector to a clarke_t vector. 
+     * @brief make a \f$\theta\f$ rotation which transform a dqo_t vector to a clarke_t vector.
      */
     static clarke_t rotation_to_clarke(dqo_t Xdqo, float32_t theta);
     /**
@@ -90,15 +90,15 @@ public:
      */
     static clarke_t clarke(three_phase_t Xabc);
     /**
-     * @brief transform a clarke_t vector to a three_phase_t vector. 
+     * @brief transform a clarke_t vector to a three_phase_t vector.
      */
     static three_phase_t clarke_inverse(clarke_t Xabo);
     /**
-     * @brief transform a three_phase_t vector to a dqo_t vector. 
+     * @brief transform a three_phase_t vector to a dqo_t vector.
      */
     static dqo_t to_dqo(three_phase_t Xabc, float32_t theta);
     /**
-     * @brief transform a dqo_t vector to a three_phase_t vector. 
+     * @brief transform a dqo_t vector to a three_phase_t vector.
      */
     static three_phase_t to_threephase(dqo_t Xdqo, float32_t theta);
 };

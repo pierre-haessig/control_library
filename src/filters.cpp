@@ -23,9 +23,10 @@
  */
 
 #include <errno.h>
-#include <zephyr/logging/log.h>
+//#include <zephyr/logging/log.h>
 #include "filters.h"
-LOG_MODULE_DECLARE(ot_control);
+const float32_t PI = 3.141592653589793;
+//LOG_MODULE_DECLARE(ot_control);
 
 LowPassFirstOrderFilter::LowPassFirstOrderFilter(float32_t Ts, float32_t tau) {
     this->init(Ts, tau);
@@ -35,7 +36,7 @@ int8_t LowPassFirstOrderFilter::init(float32_t Ts, float32_t tau) {
     _Ts = Ts;
     _tau = tau;
     if (_tau <= 0.0) {
-        LOG_ERR("tau must be > 0");
+        //LOG_ERR("tau must be > 0");
         // we do not filter
         _a1 = 0.0;
         _b1 = 1.0;
@@ -44,7 +45,7 @@ int8_t LowPassFirstOrderFilter::init(float32_t Ts, float32_t tau) {
     float32_t inverse_tau = 1.0 / _tau;
     // series expansion of -exp(-Ts/τ)
     _a1 = -(1.0 + (-Ts * inverse_tau) + (-Ts * inverse_tau) * (-Ts * inverse_tau) * 0.5);
-    _b1 = 1 + _a1; 
+    _b1 = 1 + _a1;
     _previous_value = 0.0;
     return 0;
 }
@@ -106,7 +107,7 @@ void NotchFilter::reset() {
 /*** Pll *********************************************************************/
 
 PllDatas Pll::calculateWithReturn(float32_t signal) {
-    float32_t error; 
+    float32_t error;
     float32_t error_filtered;
     error = _error(signal, _angle);
     error_filtered = _filt_error(error);
@@ -117,19 +118,19 @@ PllDatas Pll::calculateWithReturn(float32_t signal) {
 
 int8_t Pll::_check_and_get_args(float32_t Ts, float32_t f0, float32_t rise_time) {
     if (Ts < 0) {
-        LOG_ERR("Ts must be > 0");
+        //LOG_ERR("Ts must be > 0");
         return -EINVAL;
     }
     _Ts = Ts;
 
     if (rise_time <= 1.e-6) {
-        LOG_ERR("rise time must be > 0");
+        //LOG_ERR("rise time must be > 0");
         return -EINVAL;
     }
     _rt = rise_time;
 
     if (f0 < 0.0) {
-        LOG_ERR("f0 must be > 0");
+        //LOG_ERR("f0 must be > 0");
         return -EINVAL;
     }
     _f0 = f0;
@@ -149,11 +150,11 @@ PllSinus::PllSinus(float32_t Ts, float32_t amplitude, float32_t f0, float32_t rt
 
 int8_t PllSinus::init(float32_t Ts, float32_t amplitude, float32_t f0, float32_t rise_time) {
     if (Pll::_check_and_get_args(Ts, f0, rise_time) != 0) {
-        LOG_ERR("arg problems");
+        //LOG_ERR("arg problems");
         return -EINVAL;
     }
     if (amplitude <= 1.e-6) {
-        LOG_ERR("amplitude must be > 0");
+        //LOG_ERR("amplitude must be > 0");
         return -EINVAL;
     }
     _amplitude = amplitude;
@@ -196,7 +197,7 @@ void PllSinus::reset(float32_t f0=0.0) {
 int8_t PllAngle::init(float32_t Ts, float32_t f0, float32_t rise_time) {
     if (Pll::_check_and_get_args(Ts, f0, rise_time) != 0)
     {
-        LOG_ERR("args problem");
+        //LOG_ERR("args problem");
         return -EINVAL;
     }
     _init_pi(rise_time);
